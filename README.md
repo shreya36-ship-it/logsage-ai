@@ -1,149 +1,663 @@
-# LogSage AI
+# 🔍 LogSage AI
 
-AI-powered observability & intelligent log analysis platform. FastAPI + SQLAlchemy backend,
-React + TypeScript + Tailwind frontend, LangChain/Gemini for AI summaries, root-cause
-detection, recommendations, and log chat.
+### AI-Powered Cloud Log Analysis & Observability Platform
 
-This is a **scaffold**: the folder structure, auth, RBAC, log parsing/ingestion, dashboard
-metrics, search, and AI service layer are all wired up and working end to end (including a
-mock AI response when no API key is configured, so you can run the whole app without one).
-Nice-to-have items from the spec (PDF export, email alerts, etc.) are left as extension points.
+LogSage AI is a full-stack observability platform designed to help developers and DevOps teams **ingest, analyze, search, and understand application logs using AI**.
 
-## Project layout
+It combines **FastAPI, SQLAlchemy, React, TypeScript, Tailwind CSS, JWT authentication, RBAC, LangChain, and Google Gemini** to provide intelligent log summaries, root-cause analysis, recommendations, dashboards, and conversational log analysis.
 
+---
+
+## 🚀 Key Features
+
+### 🔐 Authentication & RBAC
+
+* JWT-based authentication
+* Secure user registration and login
+* Role-Based Access Control
+* Three user roles:
+
+  * **Admin** — Full access
+  * **DevOps Engineer** — Upload, delete, and analyze logs
+  * **Viewer** — View logs and dashboards
+
+### 📥 Log Ingestion & Parsing
+
+* Upload `.log`, `.txt`, and `.csv` files
+* Regex-based parsing for text and log files
+* Column-based parsing for CSV files
+* Automatic log storage and processing
+
+### 📊 Observability Dashboard
+
+* Total log count
+* Error and warning statistics
+* Service health monitoring
+* Hourly log trends
+* Recent activity
+* Aggregated service metrics
+
+### 🔎 Log Explorer
+
+* Search logs by keyword
+* Filter by log level
+* Filter by service
+* Explore uploaded logs
+* Delete logs based on user permissions
+
+### 🤖 AI-Powered Log Analysis
+
+* AI-generated log summaries
+* Root-cause detection
+* Intelligent recommendations
+* AI-assisted troubleshooting
+
+### 💬 AI Log Chat
+
+Interact with your logs using natural language.
+
+Example:
+
+> **"Which service generated the most errors?"**
+
+The AI service analyzes the available log context and provides an understandable response.
+
+### 📴 Offline AI Fallback
+
+The application can run without a Google Gemini API key.
+
+When no API key is configured, LogSage AI automatically provides a clearly labeled **mock AI response**, allowing the complete application to be tested locally.
+
+---
+
+# 🧰 Technology Stack
+
+## Backend
+
+* **Python 3.12+**
+* **FastAPI**
+* **SQLAlchemy**
+* **Pydantic**
+* **JWT Authentication**
+* **SQLite**
+* **Alembic**
+* **Pytest**
+
+## Frontend
+
+* **React**
+* **TypeScript**
+* **Vite**
+* **Tailwind CSS**
+* **Axios**
+
+## AI
+
+* **LangChain**
+* **Google Gemini**
+* AI summarization
+* Root-cause analysis
+* Recommendations
+* Conversational log analysis
+
+## DevOps & Tools
+
+* **Docker**
+* **Docker Compose**
+* **Git**
+* **GitHub**
+
+---
+
+# 🏗️ System Architecture
+
+```text
+                    ┌─────────────────────────┐
+                    │       React UI          │
+                    │ React + TypeScript      │
+                    │     Tailwind CSS        │
+                    └────────────┬────────────┘
+                                 │
+                                 │ REST API
+                                 ▼
+                    ┌─────────────────────────┐
+                    │        FastAPI          │
+                    │                         │
+                    │ Authentication & RBAC   │
+                    │ Log Upload & Parsing    │
+                    │ Search & Filtering      │
+                    │ Dashboard APIs          │
+                    └────────────┬────────────┘
+                                 │
+              ┌──────────────────┼──────────────────┐
+              │                  │                  │
+              ▼                  ▼                  ▼
+      ┌───────────────┐  ┌───────────────┐  ┌────────────────┐
+      │   Database    │  │  Log Service  │  │   AI Service   │
+      │               │  │               │  │                │
+      │  SQLAlchemy   │  │ Parse/Search  │  │ LangChain      │
+      │  SQLite       │  │ Log Analysis  │  │ Gemini         │
+      └───────────────┘  └───────────────┘  └────────────────┘
 ```
+
+---
+
+# 📁 Project Structure
+
+```text
 logsage-ai/
-  backend/     FastAPI app (app/api, app/models, app/schemas, app/services, app/ai, ...)
-  frontend/    React + TypeScript + Vite app
-  docker/      docker-compose.yml
-  docs/        API.md
-  README.md    you are here
+│
+├── backend/
+│   ├── app/
+│   │   ├── api/
+│   │   ├── ai/
+│   │   ├── models/
+│   │   ├── schemas/
+│   │   └── services/
+│   │
+│   ├── tests/
+│   ├── requirements.txt
+│   ├── requirements-optional.txt
+│   └── main.py
+│
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── context/
+│   │   ├── hooks/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   └── types/
+│   │
+│   ├── package.json
+│   └── vite.config.ts
+│
+├── docker/
+│   └── docker-compose.yml
+│
+├── docs/
+│   └── API.md
+│
+├── .gitignore
+└── README.md
 ```
+
+---
+
+# ⚙️ Getting Started
 
 ## Prerequisites
 
-- Python 3.12+
-- Node.js 20+ and npm
-- (Optional) a Google AI Studio API key for real AI features — https://aistudio.google.com/app/apikey
+Make sure you have the following installed:
 
-## 1. Backend setup
+* Python **3.12+**
+* Node.js **20+**
+* npm
+* Git
+
+Optional:
+
+* Google AI Studio API key for real AI responses
+
+---
+
+# 🔧 Backend Setup
+
+Open a terminal and run:
 
 ```bash
 cd backend
+```
+
+Create a virtual environment:
+
+```bash
 python -m venv venv
-source venv/bin/activate        # Windows: venv\Scripts\activate
+```
 
+### Windows
+
+```powershell
+venv\Scripts\activate
+```
+
+### macOS / Linux
+
+```bash
+source venv/bin/activate
+```
+
+Install dependencies:
+
+```bash
 pip install -r requirements.txt
+```
 
+Create the environment file:
+
+### Windows PowerShell
+
+```powershell
+Copy-Item .env.example .env
+```
+
+### macOS / Linux
+
+```bash
 cp .env.example .env
-# Open .env and, if you want real AI output instead of mock responses,
-# set GOOGLE_API_KEY=your-key-here
+```
 
+Open `.env` and optionally configure your Google Gemini API key:
+
+```env
+GOOGLE_API_KEY=your-key-here
+```
+
+> ⚠️ Never commit your real `.env` file or API keys to GitHub.
+
+Start the backend:
+
+```bash
 uvicorn main:app --reload
 ```
 
-Backend runs at **http://localhost:8000** — Swagger docs at **http://localhost:8000/docs**.
-Tables are auto-created on startup for local dev (SQLite by default, no setup needed).
-Use Alembic (`alembic revision --autogenerate -m "message"` / `alembic upgrade head`) once
-you're ready to manage schema changes properly instead of relying on `init_db()`.
+The backend will run at:
 
-### Verify the backend is actually working
-
-```bash
-curl http://localhost:8000/health
-# {"status":"healthy"}
+```text
+http://localhost:8000
 ```
 
-Then open **http://localhost:8000/docs** — Swagger UI. Try `POST /api/auth/register`,
-copy the `access_token` from the response, click **Authorize** (top right), paste it in as
-`Bearer <token>`, then try `POST /api/upload` with `backend/sample.log` (included in this
-zip) as the file. From there `GET /api/dashboard` and the `/api/ai/*` endpoints should all
-return data.
+Interactive Swagger API documentation:
 
-Or run the included tests:
-
-```bash
-pip install pytest httpx   # already in requirements.txt
-pytest -v
+```text
+http://localhost:8000/docs
 ```
-You should see `5 passed`.
 
-## 2. Frontend setup
+---
 
-In a second terminal:
+# 🎨 Frontend Setup
+
+Open a **second terminal**:
 
 ```bash
 cd frontend
+```
+
+Install dependencies:
+
+```bash
 npm install
+```
+
+Start the development server:
+
+```bash
 npm run dev
 ```
 
-Frontend runs at **http://localhost:5173** and proxies `/api` requests to the backend
-(see `vite.config.ts`), so no CORS config is needed in dev.
+The frontend will run at:
 
-### Verify the frontend end to end
-
-1. http://localhost:5173/register → create an account (role `admin` or `devops_engineer`
-   gives you upload/delete permissions).
-2. **Upload Logs** → drag in `backend/sample.log` (included) or your own `.txt`/`.log`/`.csv`.
-3. **Dashboard** → should show non-zero totals, hourly charts, service health, recent activity.
-4. Copy the **Uploaded File ID** shown after upload.
-5. **AI Analysis** → paste the ID → run Summary / Root Cause / Recommendations. Without an API
-   key you'll see a clearly-labeled `[MOCK AI RESPONSE]` — that confirms the wiring works;
-   add `GOOGLE_API_KEY` to `backend/.env` and restart uvicorn for real output.
-6. **AI Chat** → ask "Which service generated the most errors?"
-7. **Log Explorer** → filter by level/service/keyword, delete a row.
-
-## 3. Open in VS Code
-
-```bash
-code logsage-ai
+```text
+http://localhost:5173
 ```
 
-Recommended extensions: Python, Pylance, ESLint, Tailwind CSS IntelliSense, Prettier.
-Two integrated terminals side by side (backend + frontend) is the easiest workflow.
+The Vite development server proxies `/api` requests to the FastAPI backend.
 
-## Docker (optional)
+---
+
+# 🧪 Verify the Backend
+
+Check the health endpoint:
+
+```bash
+curl http://localhost:8000/health
+```
+
+Expected response:
+
+```json
+{
+  "status": "healthy"
+}
+```
+
+You can also open:
+
+```text
+http://localhost:8000/docs
+```
+
+and interact with the API through Swagger UI.
+
+---
+
+# 🔄 End-to-End Workflow
+
+Once both backend and frontend are running:
+
+### 1. Register
+
+Open:
+
+```text
+http://localhost:5173/register
+```
+
+Create an account.
+
+For testing upload/delete permissions, use:
+
+* `admin`
+* `devops_engineer`
+
+For read-only access, use:
+
+* `viewer`
+
+### 2. Upload Logs
+
+Navigate to:
+
+```text
+Upload Logs
+```
+
+Upload:
+
+```text
+backend/sample.log
+```
+
+or your own:
+
+```text
+.log
+.txt
+.csv
+```
+
+files.
+
+### 3. Dashboard
+
+Open:
+
+```text
+Dashboard
+```
+
+You should see:
+
+* Total logs
+* Error counts
+* Warning counts
+* Service health
+* Hourly trends
+* Recent activity
+
+### 4. AI Analysis
+
+Copy the uploaded file ID.
+
+Open:
+
+```text
+AI Analysis
+```
+
+Run:
+
+* Summary
+* Root Cause
+* Recommendations
+
+Without a Gemini API key, you will receive a clearly labeled:
+
+```text
+[MOCK AI RESPONSE]
+```
+
+This confirms that the AI service layer is connected correctly.
+
+### 5. AI Chat
+
+Open:
+
+```text
+AI Chat
+```
+
+Try asking:
+
+```text
+Which service generated the most errors?
+```
+
+### 6. Log Explorer
+
+Use:
+
+```text
+Log Explorer
+```
+
+to:
+
+* Search logs
+* Filter by level
+* Filter by service
+* Search keywords
+* Delete logs if your role allows it
+
+---
+
+# 👥 Role-Based Access Control
+
+| Role            | Upload | Delete | View |
+| --------------- | :----: | :----: | :--: |
+| Admin           |    ✅   |    ✅   |   ✅  |
+| DevOps Engineer |    ✅   |    ✅   |   ✅  |
+| Viewer          |    ❌   |    ❌   |   ✅  |
+
+---
+
+# 🤖 AI Capabilities
+
+LogSage AI integrates an AI service layer using **LangChain + Google Gemini**.
+
+### AI Summary
+
+Converts large amounts of log information into a concise summary.
+
+### Root-Cause Detection
+
+Analyzes errors and abnormal log patterns to identify potential causes.
+
+### Recommendations
+
+Generates actionable suggestions for troubleshooting and resolving issues.
+
+### AI Chat
+
+Allows developers to ask natural-language questions about their logs.
+
+Example:
+
+```text
+Why are requests failing?
+```
+
+```text
+Which service has the highest error rate?
+```
+
+```text
+What are the most common errors?
+```
+
+---
+
+# 🐳 Docker
+
+Docker support is also included.
+
+From the project root:
 
 ```bash
 cd docker
 docker compose up --build
 ```
 
-## Fixes applied during testing
+---
 
-I actually ran this end to end (fresh venv, real server, real HTTP requests, `npm install` +
-`vite build` + `tsc -b`) before handing it off, and fixed three real issues that surfaced:
+# 🧪 Testing
 
-- **`bcrypt==4.0.1` pinned** — `passlib` 1.7.4's internal bcrypt version check breaks against
-  bcrypt ≥4.1, which made every registration fail with a 500 error. Fixed by pinning the version.
-- **Removed `sentence-transformers` / `faiss-cpu` from the core install** — they pull in
-  PyTorch (~2GB+) but weren't wired into any code path (semantic search is a documented
-  extension point, not yet built). Moved to `backend/requirements-optional.txt` so the default
-  install is fast and lightweight.
-- **Dashboard charts fall back to "most recent logs" if none fall in the last 24 real-world
-  hours** — otherwise, demo/test data with older timestamps would show correct totals but
-  empty charts, which looked broken.
-- **Fixed `tests/` to use a context-managed `TestClient`** — without `with TestClient(app) as c`,
-  FastAPI's startup event (which creates the DB tables) never fires, so the original test file
-  failed with "no such table". Added `conftest.py` with a proper fixture + isolated test DB.
+Backend tests can be executed using:
 
+```bash
+cd backend
+pytest -v
+```
 
+The project includes tests covering the core application workflow.
 
-## Roles (RBAC)
+---
 
-| Role              | Can upload/delete logs | Can view |
-|-------------------|:-----------------------:|:--------:|
-| `admin`           | ✅ | ✅ |
-| `devops_engineer` | ✅ | ✅ |
-| `viewer`          | ❌ | ✅ |
+# 📌 Current Implementation
 
-## What's implemented vs. stubbed
+## ✅ Fully Implemented
 
-**Fully working:** JWT auth + RBAC, log upload/parsing (regex-based for txt/log, column-based
-for csv), log listing/filtering/search, dashboard metrics aggregation, AI service layer with
-graceful offline fallback, all 9 pages routed and styled to the spec's dark theme.
+* JWT authentication
+* Role-Based Access Control
+* User registration and login
+* Log upload
+* Log parsing
+* `.log` support
+* `.txt` support
+* `.csv` support
+* Log listing
+* Log search
+* Log filtering
+* Dashboard metrics
+* Service health metrics
+* AI summaries
+* Root-cause analysis
+* AI recommendations
+* AI log chat
+* React frontend
+* Responsive UI
+* FastAPI REST APIs
+* Docker configuration
+* Swagger API documentation
+* Automated backend tests
+* Offline AI fallback
 
-**Extension points (not built yet):** FAISS semantic search for chat context (currently uses
-the most recent 200 logs), PDF/CSV export, email alerts, incident auto-creation from
-detected anomalies, unit test coverage beyond the two starter test files.
+---
+
+# 🔮 Future Enhancements
+
+The following features are planned as extension points:
+
+* 🔎 FAISS-based semantic search
+* 📄 PDF report generation
+* 📊 CSV export
+* 📧 Email alerts
+* 🚨 Automated incident creation
+* 📡 Real-time log streaming
+* 🧠 Advanced anomaly detection
+* ☁️ Cloud deployment
+* 📈 Advanced observability analytics
+* 🧪 Expanded automated test coverage
+
+---
+
+# 🔐 Security Notes
+
+Sensitive configuration should always be stored in environment variables.
+
+The repository intentionally excludes:
+
+```text
+.env
+venv/
+node_modules/
+__pycache__/
+```
+
+Never commit:
+
+* API keys
+* Database passwords
+* JWT secrets
+* Cloud credentials
+* Other private configuration
+
+Use `.env.example` as the template for local configuration.
+
+---
+
+# 📚 API Documentation
+
+Detailed API documentation:
+
+```text
+docs/API.md
+```
+
+Interactive Swagger documentation:
+
+```text
+http://localhost:8000/docs
+```
+
+---
+
+# 🎯 Project Objective
+
+LogSage AI was built to explore how **AI can improve modern observability and incident troubleshooting workflows**.
+
+Instead of manually searching through thousands of log entries, developers can use LogSage AI to:
+
+```text
+Upload Logs
+     ↓
+Parse & Store
+     ↓
+Search & Analyze
+     ↓
+Detect Errors
+     ↓
+AI Root-Cause Analysis
+     ↓
+Recommendations
+     ↓
+Interactive AI Chat
+```
+
+The project demonstrates practical experience across:
+
+* Full-Stack Development
+* REST API Development
+* AI/LLM Integration
+* Database Management
+* Authentication & Authorization
+* Data Processing
+* DevOps
+* Docker
+* Automated Testing
+
+---
+
+# 👩‍💻 Author
+
+### Shreya Princy
+
+Computer Science Engineering Student
+
+GitHub: **[@shreya36-ship-it](https://github.com/shreya36-ship-it)**
+
+---
+
+## ⭐ Support
+
+If you found this project useful or interesting, consider giving the repository a ⭐ on GitHub.
