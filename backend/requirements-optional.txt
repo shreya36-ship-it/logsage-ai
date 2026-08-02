@@ -1,0 +1,9 @@
+# Optional, heavy dependencies for FAISS-based semantic log search.
+# Not required to run the app — AI Chat currently uses the most recent 200
+# logs as context (see app/ai/chat.py). Install these only if you build out
+# the semantic search extension point described in the README.
+#
+#   pip install -r requirements-optional.txt
+#
+sentence-transformers==3.1.1
+faiss-cpu==1.8.0.post1

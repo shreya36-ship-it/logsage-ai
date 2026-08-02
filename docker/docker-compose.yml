@@ -1,0 +1,43 @@
+version: "3.9"
+
+services:
+  backend:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    container_name: logsage-backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - ../backend/.env
+    volumes:
+      - ../backend/uploads:/app/uploads
+      - ../backend/logs:/app/logs
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ../frontend
+      dockerfile: Dockerfile
+    container_name: logsage-frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+# Optional: uncomment to run PostgreSQL instead of SQLite
+#  db:
+#    image: postgres:16-alpine
+#    container_name: logsage-db
+#    environment:
+#      POSTGRES_USER: logsage
+#      POSTGRES_PASSWORD: logsage
+#      POSTGRES_DB: logsage
+#    ports:
+#      - "5432:5432"
+#    volumes:
+#      - logsage-db-data:/var/lib/postgresql/data
+#
+#volumes:
+#  logsage-db-data:

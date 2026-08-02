@@ -1,0 +1,43 @@
+2026-08-02 06:00:03 [INFO] auth-service (login.controller) - User login successful request_id=req-2001 ip=10.2.1.10
+2026-08-02 06:01:15 [INFO] inventory-service (stock.sync) - Stock sync completed request_id=req-2002 ip=10.2.1.11
+2026-08-02 06:02:40 [INFO] payment-service (charge.processor) - Charge processed successfully request_id=req-2003 ip=10.2.1.12
+2026-08-02 06:05:12 [INFO] auth-service (login.controller) - User login successful request_id=req-2004 ip=10.2.1.13
+2026-08-02 06:07:33 [WARNING] payment-service (charge.processor) - Slow response from payment gateway request_id=req-2005 ip=10.2.1.12
+2026-08-02 06:10:02 [INFO] notification-service (email.sender) - Email queued request_id=req-2006 ip=10.2.1.14
+2026-08-02 06:12:45 [INFO] inventory-service (stock.sync) - Stock sync completed request_id=req-2007 ip=10.2.1.11
+2026-08-02 06:15:20 [WARNING] payment-service (db.connector) - Query took longer than expected (2.4s) request_id=req-2008 ip=10.2.1.12
+2026-08-02 06:16:01 [ERROR] payment-service (db.connector) - Connection timeout to primary DB request_id=req-2009 error_code=DB_TIMEOUT ip=10.2.1.12
+2026-08-02 06:16:04 [ERROR] payment-service (db.connector) - Connection timeout to primary DB request_id=req-2010 error_code=DB_TIMEOUT ip=10.2.1.12
+2026-08-02 06:16:09 [ERROR] payment-service (db.connector) - Connection timeout to primary DB request_id=req-2011 error_code=DB_TIMEOUT ip=10.2.1.12
+2026-08-02 06:16:22 [CRITICAL] payment-service (db.connector) - Database connection pool exhausted, rejecting new requests request_id=req-2012 error_code=DB_TIMEOUT ip=10.2.1.12
+2026-08-02 06:16:30 [ERROR] payment-service (charge.processor) - Charge failed due to downstream DB error request_id=req-2013 error_code=DB_TIMEOUT ip=10.2.1.12
+2026-08-02 06:17:05 [ERROR] payment-service (db.connector) - Connection timeout to primary DB request_id=req-2014 error_code=DB_TIMEOUT ip=10.2.1.12
+2026-08-02 06:17:40 [CRITICAL] payment-service (health.monitor) - Service marked unhealthy, 0 successful transactions in last 60s request_id=req-2015 error_code=DB_TIMEOUT ip=10.2.1.12
+2026-08-02 06:18:12 [INFO] ops-bot (autoscaler) - Restarting payment-service DB connection pool request_id=req-2016 ip=10.2.1.1
+2026-08-02 06:19:00 [WARNING] payment-service (db.connector) - Query took longer than expected (1.8s) request_id=req-2017 ip=10.2.1.12
+2026-08-02 06:20:15 [INFO] payment-service (charge.processor) - Charge processed successfully request_id=req-2018 ip=10.2.1.12
+2026-08-02 06:21:30 [INFO] payment-service (health.monitor) - Service marked healthy again request_id=req-2019 ip=10.2.1.12
+2026-08-02 06:25:00 [INFO] auth-service (login.controller) - User login successful request_id=req-2020 ip=10.2.1.15
+2026-08-02 06:27:44 [ERROR] auth-service (token.validator) - Invalid token presented request_id=req-2021 error_code=AUTH_401 ip=10.2.1.20
+2026-08-02 06:28:02 [ERROR] auth-service (token.validator) - Invalid token presented request_id=req-2022 error_code=AUTH_401 ip=10.2.1.20
+2026-08-02 06:28:19 [ERROR] auth-service (token.validator) - Invalid token presented request_id=req-2023 error_code=AUTH_401 ip=10.2.1.20
+2026-08-02 06:28:45 [WARNING] auth-service (rate.limiter) - Repeated failed auth attempts from single IP request_id=req-2024 ip=10.2.1.20
+2026-08-02 06:30:10 [INFO] inventory-service (stock.sync) - Stock sync completed request_id=req-2025 ip=10.2.1.11
+2026-08-02 06:33:20 [WARNING] notification-service (email.sender) - Email delivery delayed, provider slow request_id=req-2026 ip=10.2.1.14
+2026-08-02 06:36:00 [ERROR] notification-service (email.sender) - Network timeout connecting to email provider request_id=req-2027 error_code=NET_TIMEOUT ip=10.2.1.14
+2026-08-02 06:40:12 [INFO] auth-service (login.controller) - User login successful request_id=req-2028 ip=10.2.1.16
+2026-08-02 06:42:30 [INFO] payment-service (charge.processor) - Charge processed successfully request_id=req-2029 ip=10.2.1.12
+2026-08-02 06:45:00 [INFO] inventory-service (stock.sync) - Stock sync completed request_id=req-2030 ip=10.2.1.11
+2026-08-02 06:48:15 [ERROR] inventory-service (warehouse.api) - API returned 503 Service Unavailable request_id=req-2031 error_code=API_503 ip=10.2.1.11
+2026-08-02 06:48:40 [ERROR] inventory-service (warehouse.api) - API returned 503 Service Unavailable request_id=req-2032 error_code=API_503 ip=10.2.1.11
+2026-08-02 06:50:05 [WARNING] inventory-service (warehouse.api) - Retrying request after failure request_id=req-2033 ip=10.2.1.11
+2026-08-02 06:51:22 [INFO] inventory-service (warehouse.api) - Retry succeeded request_id=req-2034 ip=10.2.1.11
+2026-08-02 06:55:00 [INFO] auth-service (login.controller) - User login successful request_id=req-2035 ip=10.2.1.17
+2026-08-02 07:00:00 [INFO] payment-service (charge.processor) - Charge processed successfully request_id=req-2036 ip=10.2.1.12
+2026-08-02 07:03:18 [INFO] inventory-service (stock.sync) - Stock sync completed request_id=req-2037 ip=10.2.1.11
+2026-08-02 07:07:44 [WARNING] payment-service (charge.processor) - Slow response from payment gateway request_id=req-2038 ip=10.2.1.12
+2026-08-02 07:10:00 [INFO] notification-service (email.sender) - Email queued request_id=req-2039 ip=10.2.1.14
+2026-08-02 07:12:30 [ERROR] auth-service (token.validator) - Invalid token presented request_id=req-2040 error_code=AUTH_401 ip=10.2.1.21
+2026-08-02 07:15:00 [INFO] auth-service (login.controller) - User login successful request_id=req-2041 ip=10.2.1.18
+2026-08-02 07:18:20 [INFO] payment-service (charge.processor) - Charge processed successfully request_id=req-2042 ip=10.2.1.12
+2026-08-02 07:20:00 [INFO] inventory-service (stock.sync) - Stock sync completed request_id=req-2043 ip=10.2.1.11
