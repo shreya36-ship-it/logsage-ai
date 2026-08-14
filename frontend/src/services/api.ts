@@ -1,7 +1,7 @@
 import axios from "axios";
 
 export const api = axios.create({
-  baseURL: "/api",
+  baseURL: "https://logsage-ai.onrender.com/api",
   headers: { "Content-Type": "application/json" },
 });
 
